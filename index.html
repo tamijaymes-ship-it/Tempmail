@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ADI MAIL v3.0 - AI-Powered Temp Mail by Adixtpy</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Exo+2:wght@300;400;500;600&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Advanced Matrix Rain -->
+    <canvas id="matrixCanvas"></canvas>
+    <canvas id="matrixCanvas2"></canvas>
+    <div class="neural-grid"></div>
+    <div class="particles-container"></div>
+    
+    <!-- Terminal HUD -->
+    <div class="terminal-hud">
+        <div>ADI_MAIL://SYSTEM/ACTIVE</div>
+        <div id="terminalStatus">STATUS: OPERATIONAL</div>
+    </div>
+    
+    <!-- Digital Clock -->
+    <div class="digital-clock" id="digitalClock"></div>
+
+    <!-- Voice Control -->
+    <div class="voice-control">
+        <button id="voiceBtn" class="voice-btn" title="Voice Control">
+            <i class="fas fa-microphone"></i>
+        </button>
+    </div>
+
+    <div class="container">
+        <!-- Advanced Header -->
+        <header class="header">
+            <div class="logo">
+                <i class="fas fa-robot logo-icon"></i>
+                <div class="logo-text">
+                    <h1>ADI MAIL v3.0</h1>
+                    <div class="owner">SYSTEM // ADIXTPY</div>
+                </div>
+            </div>
+            
+            <div class="header-hud">
+                <div class="hud-item">
+                    <div class="hud-value" id="hudMessages">0</div>
+                    <div class="hud-label">MESSAGES</div>
+                </div>
+                <div class="hud-item">
+                    <div class="hud-value" id="hudStorage">0.00</div>
+                    <div class="hud-label">GB USED</div>
+                </div>
+                <div class="hud-item">
+                    <div class="hud-value" id="hudUptime">00:00</div>
+                    <div class="hud-label">UPTIME</div>
+                </div>
+                <div class="hud-item">
+                    <div class="hud-value" id="hudSecurity">100%</div>
+                    <div class="hud-label">SECURE</div>
+                </div>
+            </div>
+            
+            <div class="header-actions">
+                <button id="refreshBtn" class="btn btn-secondary">
+                    <i class="fas fa-sync-alt"></i> <span class="action-text">REFRESH</span>
+                </button>
+                <button id="createAccountBtn" class="btn btn-primary">
+                    <i class="fas fa-plus"></i> <span class="action-text">NEW ID</span>
+                </button>
+                <button id="aiAssistantBtn" class="btn btn-ai">
+                    <i class="fas fa-brain"></i> <span class="action-text">ADI AI</span>
+                </button>
+                <button id="terminalBtn" class="btn btn-secondary">
+                    <i class="fas fa-terminal"></i> <span class="action-text">TERMINAL</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Left Panel -->
+            <div class="left-panel">
+                <!-- Current Email Card -->
+                <div class="current-email-card">
+                    <div class="email-display">
+                        <i class="fas fa-user-astronaut email-icon"></i>
+                        <div class="email-info">
+                            <h3 id="currentEmail">[NO ACTIVE IDENTITY]</h3>
+                            <div class="email-stats">
+                                <div class="stat-item">
+                                    <i class="fas fa-envelope"></i>
+                                    <div>
+                                        <div class="stat-value" id="messageCount">0</div>
+                                        <div class="stat-label">ENCRYPTED MSGS</div>
+                                    </div>
+                                </div>
+                                <div class="stat-item">
+                                    <i class="fas fa-database"></i>
+                                    <div>
+                                        <div class="stat-value" id="storageUsed">0.00</div>
+                                        <div class="stat-label">STORAGE USED</div>
+                                    </div>
+                                </div>
+                                <div class="stat-item">
+                                    <i class="fas fa-shield-alt"></i>
+                                    <div>
+                                        <div class="stat-value" id="securityLevel">A+</div>
+                                        <div class="stat-label">SECURITY</div>
+                                    </div>
+                                </div>
+                                <div class="stat-item">
+                                    <i class="fas fa-clock"></i>
+                                    <div>
+                                        <div class="stat-value" id="accountAge">0H</div>
+                                        <div class="stat-label">ACCOUNT AGE</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <button id="copyEmailBtn" class="btn btn-icon" title="COPY IDENTITY">
+                            <i class="fas fa-copy"></i>
+                        </button>
+                    </div>
+                    <div class="account-actions">
+                        <button id="deleteAccountBtn" class="btn btn-danger btn-sm">
+                            <i class="fas fa-skull-crossbones"></i> WIPE IDENTITY
+                        </button>
+                        <button id="logoutBtn" class="btn btn-secondary btn-sm">
+                            <i class="fas fa-sign-out-alt"></i> SECURE EXIT
+                        </button>
+                        <button id="generateRandomBtn" class="btn btn-success btn-sm">
+                            <i class="fas fa-random"></i> RANDOM ID
+                        </button>
+                        <button id="exportDataBtn" class="btn btn-secondary btn-sm">
+                            <i class="fas fa-download"></i> EXPORT DATA
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Email List Container -->
+                <div class="email-list-container">
+                    <div class="section-header">
+                        <h3><i class="fas fa-server"></i> QUANTUM INBOX</h3>
+                        <div class="controls">
+                            <button id="markAllReadBtn" class="btn btn-icon btn-sm" title="MARK ALL AS DECRYPTED">
+                                <i class="fas fa-check-double"></i>
+                            </button>
+                            <button id="deleteAllBtn" class="btn btn-icon btn-sm" title="PURGE ALL MESSAGES">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                            <button id="encryptBtn" class="btn btn-icon btn-sm" title="ENCRYPTION MODE">
+                                <i class="fas fa-lock"></i>
+                            </button>
+                            <button id="filterBtn" class="btn btn-icon btn-sm" title="FILTER MESSAGES">
+                                <i class="fas fa-filter"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="searchMessages" placeholder="SEARCH ENCRYPTED MESSAGES...">
+                    </div>
+                    <div id="emailList" class="email-list">
+                        <div class="empty-state">
+                            <i class="fas fa-user-astronaut"></i>
+                            <p>INBOX SECURE. NO MESSAGES DETECTED.</p>
+                            <p style="font-size: 14px; margin-top: 10px; opacity: 0.7;">Waiting for encrypted transmissions...</p>
+                        </div>
+                    </div>
+                    <div class="pagination">
+                        <button id="prevPageBtn" class="btn btn-icon" disabled>
+                            <i class="fas fa-chevron-left"></i>
+                        </button>
+                        <span id="pageInfo">SEGMENT 1/1</span>
+                        <button id="nextPageBtn" class="btn btn-icon" disabled>
+                            <i class="fas fa-chevron-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Panel -->
+            <div class="right-panel">
+                <div id="emailViewer" class="email-viewer">
+                    <div class="empty-viewer">
+                        <i class="fas fa-user-astronaut"></i>
+                        <h3>QUANTUM MESSAGE DECODER</h3>
+                        <p>Select an encrypted transmission to initiate quantum decryption sequence.</p>
+                        <p style="margin-top: 15px; font-size: 14px; opacity: 0.6;">
+                            <i class="fas fa-info-circle"></i> All messages are end-to-end encrypted using quantum-resistant algorithms.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- AI Assistant Panel -->
+        <div id="aiAssistantPanel" class="ai-assistant-panel">
+            <div class="ai-header">
+                <div class="ai-avatar">ADI</div>
+                <div class="ai-title">
+                    <h3>ADI AI ASSISTANT</h3>
+                    <p>Quantum Computing Interface v2.0</p>
+                </div>
+                <button class="ai-close" id="aiCloseBtn">&times;</button>
+            </div>
+            <div id="aiChat" class="ai-chat">
+                <div class="ai-message bot">
+                    <div class="ai-message-content">
+                        <strong>ADI:</strong> Hello! I'm ADI, your AI assistant. I can help you with:<br>
+                        • Creating new email identities<br>
+                        • Managing your inbox<br>
+                        • Security recommendations<br>
+                        • Using voice commands<br>
+                        • Terminal operations<br><br>
+                        How can I assist you today?
+                    </div>
+                </div>
+            </div>
+            <div class="ai-thinking" id="aiThinking">
+                <div class="thinking-dots">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+            <div class="ai-input-container">
+                <div class="ai-input-wrapper">
+                    <input type="text" id="aiInput" class="ai-input" placeholder="Type your message or use voice...">
+                    <button id="aiSend" class="ai-send">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Create Email Modal -->
+        <div id="createEmailModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>CREATE QUANTUM IDENTITY</h2>
+                    <button class="close-modal">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label for="username">AGENT IDENTIFIER</label>
+                        <div class="input-with-suffix">
+                            <input type="text" id="username" placeholder="Enter agent identifier" autocomplete="off">
+                            <select id="domainSelect"></select>
+                        </div>
+                        <div class="hint">Alpha-numeric characters only. Quantum secure.</div>
+                    </div>
+                    <div class="form-group">
+                        <label for="password">QUANTUM ENCRYPTION KEY</label>
+                        <input type="password" id="password" placeholder="Enter quantum encryption key">
+                        <div class="hint">Minimum 8 characters for quantum-level security</div>
+                    </div>
+                    <div class="form-group">
+                        <label for="confirmPassword">CONFIRM ENCRYPTION KEY</label>
+                        <input type="password" id="confirmPassword" placeholder="Confirm encryption key">
+                    </div>
+                    <div class="generated-email-preview">
+                        <strong>YOUR QUANTUM IDENTITY:</strong>
+                        <span id="emailPreview">agent@quantum.secure</span>
+                    </div>
+                    <div class="modal-actions">
+                        <button id="cancelCreateBtn" class="btn btn-secondary">ABORT</button>
+                        <button id="confirmCreateBtn" class="btn btn-primary">GENERATE IDENTITY</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Terminal Modal -->
+        <div id="terminalModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2><i class="fas fa-terminal"></i> QUANTUM TERMINAL</h2>
+                    <button class="close-modal">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div style="background: #000; border: 2px solid #0ff; border-radius: 8px; padding: 20px; font-family: 'Share Tech Mono', monospace; color: #0ff; height: 400px; overflow-y: auto; margin-bottom: 20px; box-shadow: inset 0 0 20px rgba(0, 255, 255, 0.1);">
+                        <div id="terminalOutput">
+                            <div>ADI MAIL QUANTUM TERMINAL v3.0</div>
+                            <div>Type 'help' for available commands</div>
+                            <div>> _</div>
+                        </div>
+                    </div>
+                    <div class="search-box">
+                        <i class="fas fa-chevron-right"></i>
+                        <input type="text" id="terminalInput" placeholder="Enter quantum command...">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Toast Container -->
+        <div id="toastContainer" class="toast-container"></div>
+
+        <!-- Loading Overlay -->
+        <div id="loadingOverlay" class="loading-overlay">
+            <div class="quantum-spinner"></div>
+            <p>INITIALIZING QUANTUM CONNECTION...</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
